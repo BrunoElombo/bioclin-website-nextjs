@@ -13,13 +13,15 @@ export default function Services({ dict }) {
           subtitle={services.subtitle}
         />
 
-        <ul className="mt-phi-5 grid gap-phi-2 sm:grid-cols-2 lg:grid-cols-3">
+        {/* Eight disciplines: four columns, two even rows. Three columns would
+            leave a two-card orphan row. */}
+        <ul className="mt-phi-5 grid gap-phi-2 sm:grid-cols-2 lg:grid-cols-4">
           {services.items.map((item) => (
             <li
               key={item.title}
-              className="group relative overflow-hidden rounded-phi-3 border border-line bg-canvas p-phi-4 transition-colors duration-200 hover:border-brand-400"
-            >  
-            <span
+              className="group relative overflow-hidden rounded-phi-3 border border-line bg-canvas p-phi-3 transition-colors duration-200 hover:border-brand-400"
+            >
+              <span
                 aria-hidden="true"
                 className="absolute inset-x-0 top-0 h-0.5 w-0 bg-accent-400 transition-[width] duration-300 group-hover:w-full"
               />
@@ -29,7 +31,7 @@ export default function Services({ dict }) {
               <h3 className="mt-phi-3 font-sans text-title font-bold text-brand-900">
                 {item.title}
               </h3>
-              <p className="mt-phi-1 text-body text-ink-muted">{item.body}</p>
+              <p className="mt-phi-1 text-small text-ink-muted">{item.body}</p>
             </li>
           ))}
         </ul>

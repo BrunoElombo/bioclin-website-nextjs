@@ -12,8 +12,11 @@ import { localeNames, locales, switchLocalePath } from "@/i18n/config";
  * both language versions crawlable and lets people open one in a new tab.
  *
  * `tone="light"` is the variant for dark grounds (footer).
+ *
+ * Takes `label` rather than the whole dictionary: this is a client component, so
+ * every prop is serialised into the page payload.
  */
-export default function LanguageSwitcher({ dict, locale, tone = "dark", className = "" }) {
+export default function LanguageSwitcher({ label, locale, tone = "dark", className = "" }) {
   const pathname = usePathname();
   // The switcher renders in the header, the mobile bar and the footer, so the
   // label id has to be unique per instance.
@@ -46,7 +49,7 @@ export default function LanguageSwitcher({ dict, locale, tone = "dark", classNam
         aria-hidden="true"
       />
       <span className="sr-only" id={labelId}>
-        {dict.ui.languageLabel}
+        {label}
       </span>
       <ul className="flex items-center" aria-labelledby={labelId}>
         {locales.map((code) => {

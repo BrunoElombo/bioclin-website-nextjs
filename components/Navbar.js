@@ -1,14 +1,18 @@
 "use client";
 
 import { useEffect, useState } from "react";
-import { Mail, Menu, MapPin, Phone, X } from "lucide-react";
+import { Facebook, Mail, Menu, MapPin, Phone, X } from "lucide-react";
 import Logo from "./Logo";
 import LanguageSwitcher from "./LanguageSwitcher";
 
-export default function Navbar({ dict, locale }) {
+/**
+ * Client component, so its props are serialised into the page payload: it takes
+ * the four slices of the dictionary it actually reads rather than the whole
+ * thing, which would ship every service and review to the browser twice.
+ */
+export default function Navbar({ brand, nav, navCta, ui, locale }) {
   const [open, setOpen] = useState(false);
   const [scrolled, setScrolled] = useState(false);
-  const { brand, nav, navCta, ui } = dict;
   const tel = `tel:${brand.phone.replace(/\s/g, "")}`;
 
   useEffect(() => {
@@ -32,12 +36,16 @@ export default function Navbar({ dict, locale }) {
           details a visitor looks for before anything else. Scrolls away. */}
       <div className="hidden bg-deep-800 text-on-dark lg:block">
         <div className="shell flex h-11 items-center justify-between gap-phi-3">
-          <ul className="flex items-center gap-phi-4 text-small text-deep-200">
-            <li className="flex items-center gap-phi-1">
-              <MapPin className="h-4 w-4 text-accent-300" strokeWidth={1.75} aria-hidden="true" />
-              {brand.address}
+          <ul className="flex min-w-0 items-center gap-phi-3 text-small text-deep-200">
+            <li className="flex min-w-0 items-center gap-phi-1">
+              <MapPin
+                className="h-4 w-4 shrink-0 text-accent-300"
+                strokeWidth={1.75}
+                aria-hidden="true"
+              />
+              <span className="truncate">{brand.address}</span>
             </li>
-            <li>
+            <li className="shrink-0">
               <a
                 href={`mailto:${brand.email}`}
                 className="flex items-center gap-phi-1 transition-colors duration-200 hover:text-on-dark"
@@ -47,7 +55,18 @@ export default function Navbar({ dict, locale }) {
               </a>
             </li>
           </ul>
-          <LanguageSwitcher dict={dict} locale={locale} tone="light" />
+          <div className="flex shrink-0 items-center gap-phi-2">
+            <a
+              href={brand.facebook}
+              target="_blank"
+              rel="noreferrer"
+              aria-label={ui.facebook}
+              className="inline-flex h-8 w-8 items-center justify-center rounded-full text-deep-200 transition-colors duration-200 hover:bg-white/10 hover:text-on-dark"
+            >
+              <Facebook className="h-4 w-4" strokeWidth={1.75} aria-hidden="true" />
+            </a>
+            <LanguageSwitcher label={ui.languageLabel} locale={locale} tone="light" />
+          </div>
         </div>
       </div>
 
@@ -65,7 +84,7 @@ export default function Navbar({ dict, locale }) {
             className="inline-flex min-h-11 items-center rounded-phi-1"
             aria-label={brand.name}
           >
-            <Logo />
+            <Logo priority />
           </a>
 
           <ul className="hidden items-center gap-phi-0 lg:flex">
@@ -101,7 +120,7 @@ export default function Navbar({ dict, locale }) {
           </div>
 
           <div className="flex items-center gap-phi-1 lg:hidden">
-            <LanguageSwitcher dict={dict} locale={locale} />
+            <LanguageSwitcher label={ui.languageLabel} locale={locale} />
             <button
               type="button"
               onClick={() => setOpen((v) => !v)}

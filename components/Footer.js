@@ -1,4 +1,4 @@
-import { Mail, MapPin, Phone } from "lucide-react";
+import { Facebook, Mail, MapPin, Phone } from "lucide-react";
 import Logo from "./Logo";
 import LanguageSwitcher from "./LanguageSwitcher";
 
@@ -15,7 +15,7 @@ export default function Footer({ dict, locale }) {
             <Logo tone="light" />
             <p className="mt-phi-3 max-w-104 text-small text-brand-200">{footer.blurb}</p>
             <LanguageSwitcher
-              dict={dict}
+              label={ui.languageLabel}
               locale={locale}
               tone="light"
               className="mt-phi-3"
@@ -80,6 +80,21 @@ export default function Footer({ dict, locale }) {
                     aria-hidden="true"
                   />
                   {brand.email}
+                </a>
+              </li>
+              <li>
+                <a
+                  href={brand.facebook}
+                  target="_blank"
+                  rel="noreferrer"
+                  className="flex min-h-11 items-center gap-phi-1 transition-colors duration-200 hover:text-accent-300"
+                >
+                  <Facebook
+                    className="h-4 w-4 shrink-0 text-accent-300"
+                    strokeWidth={1.75}
+                    aria-hidden="true"
+                  />
+                  {ui.facebook}
                 </a>
               </li>
             </ul>

@@ -1,6 +1,8 @@
+import Image from "next/image";
 import { Clock } from "lucide-react";
 import Icon from "./Icon";
 import SectionHeading from "./SectionHeading";
+import { images } from "@/content/images";
 
 export default function WhyBioclin({ dict }) {
   const { why, hours } = dict;
@@ -19,7 +21,23 @@ export default function WhyBioclin({ dict }) {
               subtitle={why.subtitle}
             />
 
-            <div className="mt-phi-4 rounded-phi-3 border border-deep-200 bg-surface p-phi-4">
+            {/* The claim above is "a biologist reads every result" — this is that
+                person. φ crop, and the plum tint ties it to the band. */}
+            <div className="relative mt-phi-4 aspect-[1.618] overflow-hidden rounded-phi-3">
+              <Image
+                src={images.why}
+                alt={why.imageAlt}
+                fill
+                sizes="(min-width: 1024px) 26rem, (min-width: 640px) 90vw, 100vw"
+                className="object-cover"
+              />
+              <div
+                aria-hidden="true"
+                className="absolute inset-0 bg-linear-to-t from-deep-900/45 to-transparent"
+              />
+            </div>
+
+            <div className="mt-phi-2 rounded-phi-3 border border-deep-200 bg-surface p-phi-4">
               <h3 className="flex items-center gap-phi-1 font-sans text-title font-bold text-brand-900">
                 <Clock className="h-5 w-5 text-deep-600" strokeWidth={1.75} aria-hidden="true" />
                 {hours.title}

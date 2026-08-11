@@ -15,7 +15,11 @@ export default function Hero({ dict }) {
         alt=""
         fill
         priority
-        sizes="100vw"
+        // The source is 2000px wide, so asking for more than 1920 would only
+        // upscale it. Quality 70 on a photograph behind a 75%-opaque scrim is
+        // indistinguishable from 90 and roughly half the bytes.
+        sizes="(min-width: 1920px) 1920px, 100vw"
+        quality={70}
         className="object-cover object-center"
       />
 

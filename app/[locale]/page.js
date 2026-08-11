@@ -18,7 +18,15 @@ export default async function Home({ params }) {
 
   return (
     <>
-      <Navbar dict={dict} locale={active} />
+      {/* Navbar is the only client component on the page, so it is handed the
+          four slices it reads rather than the whole dictionary. */}
+      <Navbar
+        brand={dict.brand}
+        nav={dict.nav}
+        navCta={dict.navCta}
+        ui={dict.ui}
+        locale={active}
+      />
       <main id="main">
         <Hero dict={dict} />
         <TrustBar dict={dict} />

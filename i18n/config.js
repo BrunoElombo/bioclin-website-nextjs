@@ -1,7 +1,7 @@
 /**
  * Locale registry.
  *
- * French is the default — Bioclin operates in Douala. English is served on
+ * French is the default — Bioclin operates in Yaoundé. English is served on
  * `/en` and negotiated from `Accept-Language` for first-time visitors.
  * Adding a locale means: one entry here plus one dictionary in `content/`.
  */

@@ -48,6 +48,51 @@ function Stars({ value, className = "h-4 w-4" }) {
   );
 }
 
+/**
+ * One review card. `hidden` marks the duplicated half of the marquee track, so
+ * the same six reviews are not read out twice.
+ */
+function ReviewCard({ review, avatar, starsLabel, hidden }) {
+  return (
+    <li
+      className="w-84 shrink-0 pe-phi-2 sm:w-96"
+      aria-hidden={hidden ? "true" : undefined}
+    >
+      <figure className="h-full rounded-phi-3 border border-line bg-surface p-phi-3">
+        <figcaption className="flex items-center gap-phi-2">
+          {/* Illustrative portrait, named in the text beside it — so it adds
+              nothing for a screen reader (WCAG 1.1.1). */}
+          <Image
+            src={avatar}
+            alt=""
+            width={48}
+            height={48}
+            loading="lazy"
+            className="h-12 w-12 shrink-0 rounded-full object-cover"
+          />
+          <div className="min-w-0">
+            <p className="truncate font-sans text-small font-bold text-ink">{review.name}</p>
+            <p className="truncate text-caption tracking-normal text-ink-muted">{review.meta}</p>
+          </div>
+          <GoogleMark className="ml-auto h-5 w-5 shrink-0" />
+        </figcaption>
+
+        <div className="mt-phi-2 flex items-center gap-phi-2">
+          <Stars value={review.rating} />
+          <span className="sr-only">{starsLabel.replace("{rating}", review.rating)}</span>
+          <span className="text-caption tracking-normal text-ink-muted">{review.date}</span>
+        </div>
+
+        {/* <q> rather than typed quotation marks: the browser renders the pair
+            the page's language calls for, guillemets under /fr, curly under /en. */}
+        <blockquote className="mt-phi-2 text-small text-ink-muted">
+          <q>{review.body}</q>
+        </blockquote>
+      </figure>
+    </li>
+  );
+}
+
 export default function GoogleReviews({ dict }) {
   const { reviews } = dict;
   const { summary } = reviews;
@@ -95,50 +140,37 @@ export default function GoogleReviews({ dict }) {
         </div>
 
         {/* ---------------------------------------------------- Review cards */}
-        <ul className="mt-phi-3 grid gap-phi-2 sm:grid-cols-2 lg:grid-cols-3">
-          {reviews.items.map((review, i) => (
-            <li
-              key={review.name}
-              className="rounded-phi-3 border border-line bg-surface p-phi-3 transition-shadow duration-200 hover:shadow-xl hover:shadow-brand-900/8"
-            >
-              <figure>
-                <figcaption className="flex items-center gap-phi-2">
-                  {/* Illustrative portrait, named in the text beside it — so it
-                      adds nothing for a screen reader (WCAG 1.1.1). */}
-                  <Image
-                    src={images.reviewAvatars[i % images.reviewAvatars.length]}
-                    alt=""
-                    width={48}
-                    height={48}
-                    className="h-12 w-12 shrink-0 rounded-full object-cover"
-                  />
-                  <div className="min-w-0">
-                    <p className="truncate font-sans text-small font-bold text-ink">{review.name}</p>
-                    <p className="truncate text-caption tracking-normal text-ink-muted">
-                      {review.meta}
-                    </p>
-                  </div>
-                  <GoogleMark className="ml-auto h-5 w-5 shrink-0" />
-                </figcaption>
+      </div>
 
-                <div className="mt-phi-2 flex items-center gap-phi-2">
-                  <Stars value={review.rating} />
-                  <span className="sr-only">
-                    {reviews.starsLabel.replace("{rating}", review.rating)}
-                  </span>
-                  <span className="text-caption tracking-normal text-ink-muted">{review.date}</span>
-                </div>
+      {/* Full-bleed: the cards fade into the page edges, not into the shell's
+          gutters, which is what makes the row read as continuous. */}
+      <div className="marquee mt-phi-3 [--marquee-duration:64s] [--marquee-fade:7%]">
+        <div className="marquee-track">
+          <ul className="flex shrink-0">
+            {reviews.items.map((review, i) => (
+              <ReviewCard
+                key={review.name}
+                review={review}
+                avatar={images.reviewAvatars[i % images.reviewAvatars.length]}
+                starsLabel={reviews.starsLabel}
+              />
+            ))}
+          </ul>
+          <ul className="flex shrink-0" aria-hidden="true">
+            {reviews.items.map((review, i) => (
+              <ReviewCard
+                key={review.name}
+                review={review}
+                avatar={images.reviewAvatars[i % images.reviewAvatars.length]}
+                starsLabel={reviews.starsLabel}
+                hidden
+              />
+            ))}
+          </ul>
+        </div>
+      </div>
 
-                {/* <q> rather than typed quotation marks: the browser renders the
-                    pair the page's language calls for — « » under /fr, “ ” /en. */}
-                <blockquote className="mt-phi-2 text-small text-ink-muted">
-                  <q>{review.body}</q>
-                </blockquote>
-              </figure>
-            </li>
-          ))}
-        </ul>
-
+      <div className="shell">
         {/* Stated on the page, not just in the source: nothing above is a real
             review yet. Remove this line when the Google feed is wired in. */}
         <p className="mt-phi-3 flex items-start gap-phi-1 text-caption tracking-normal text-ink-muted">

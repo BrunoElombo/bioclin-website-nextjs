@@ -8,17 +8,19 @@
 
 const en = {
   meta: {
-    title: "Bioclin — Clinical analysis laboratory in Douala",
+    title: "Bioclin: clinical analysis laboratory in Yaoundé",
     description:
-      "ISO 15189 accredited clinical laboratory in Douala: clinical chemistry, hematology, molecular biology and microbiology. Biologist-validated results in 24 hours.",
+      "Clinical analysis laboratory in Yaoundé: hematology, haemostasis, parasitology, microbiology, immunohaematology, clinical chemistry, hormone assays and immunology. Biologist-validated results in 24 hours.",
   },
 
   brand: {
     name: "Bioclin",
     tagline: "Clinical analysis laboratory",
-    phone: "+237 6 90 00 00 00",
-    email: "contact@bioclin.health",
-    address: "1240 Rue des Sciences, Bonanjo, Douala",
+    phone: "+237 6 97 67 30 62",
+    email: "bioclinlaboratoire@gmail.com",
+    address:
+      "Petit marché Fougerolles, past the Entrée Ministre, opposite the AXX station, Yaoundé, Cameroon",
+    facebook: "https://web.facebook.com/profile.php?id=100076354599578",
   },
 
   ui: {
@@ -29,6 +31,8 @@ const en = {
     languageLabel: "Choose language",
     callUs: "Call the laboratory",
     partners: "Partners",
+    followUs: "Follow us",
+    facebook: "Bioclin on Facebook",
   },
 
   nav: [
@@ -46,7 +50,7 @@ const en = {
     title: "Precise diagnostics,",
     titleAccent: "results you can act on.",
     subtitle:
-      "Bioclin combines automated clinical chemistry, hematology and molecular biology with senior biologist review — so your physician gets an answer, not just a number.",
+      "Bioclin combines hematology, clinical chemistry and microbiology with senior biologist review, so your physician gets an answer, not just a number.",
     primaryCta: { label: "Book a test", href: "#book" },
     secondaryCta: { label: "Get my results", href: "#portal" },
     reassurance:
@@ -81,11 +85,12 @@ const en = {
   },
 
   trustBar: {
+    // Placeholder names: replace with the real partners, or drop the strip.
     label: "Trusted by clinicians and employers across the region",
     items: [
-      "Clinique du Littoral",
+      "Clinique du Mfoundi",
       "Groupe Santé Plus",
-      "Hôpital Général",
+      "Polyclinique Nlongkak",
       "OccuHealth Cameroun",
       "Réseau Médic",
     ],
@@ -101,7 +106,7 @@ const en = {
         icon: "user",
         // `image` names a key in `content/images.js`, not a URL.
         image: "patient",
-        imageAlt: "A biologist talking a patient through her test results",
+        imageAlt: "A blood sample being drawn from a seated patient at the laboratory",
         title: "Patient",
         body: "Book online, prepare properly, and collect a signed report from a secure portal.",
         points: [
@@ -114,7 +119,7 @@ const en = {
       {
         icon: "stethoscope",
         image: "physician",
-        imageAlt: "Physician in a white coat checking results on a phone",
+        imageAlt: "A physician putting on a stethoscope before a consultation",
         title: "Prescribing physician",
         body: "Receive your patients' results the moment they are validated, with prior history and a direct line to the duty biologist.",
         points: [
@@ -127,7 +132,7 @@ const en = {
       {
         icon: "building",
         image: "company",
-        imageAlt: "A team working together around a table at a company",
+        imageAlt: "A screening campaign: an employee being seen by the clinical team",
         title: "Company",
         body: "Pre-employment checks, periodic health reviews and screening campaigns, with consolidated anonymised reporting.",
         points: [
@@ -142,39 +147,49 @@ const en = {
 
   services: {
     eyebrow: "What we run",
-    title: "A full clinical menu under one accreditation",
+    title: "Eight disciplines, one laboratory floor",
     subtitle:
-      "From a routine blood count to targeted PCR, every sample follows the same validated chain of custody.",
+      "From a routine blood count to an antibiogram, every sample follows the same chain of custody and the same biologist review.",
     items: [
       {
         icon: "droplet",
         title: "Hematology",
-        body: "Complete blood counts, coagulation profiles and blood typing on automated analyzers with morphology review.",
+        body: "Complete blood counts, sedimentation rate and reticulocytes on automated analyzers, with morphology review of the smear.",
       },
       {
-        icon: "flask",
-        title: "Clinical chemistry",
-        body: "Lipid, renal, hepatic and metabolic panels, plus hormone assays run daily with same-day reporting.",
+        icon: "heartPulse",
+        title: "Haemostasis",
+        body: "PT, INR, APTT and fibrinogen for anticoagulant monitoring and pre-operative work-ups.",
       },
       {
-        icon: "dna",
-        title: "Molecular biology",
-        body: "Real-time PCR for infectious disease, viral load monitoring and genotyping in a dedicated clean suite.",
+        icon: "bug",
+        title: "Parasitology",
+        body: "Thick smears and malaria rapid tests, stool and urine parasitology, microfilariae screening.",
       },
       {
         icon: "microscope",
         title: "Microbiology",
-        body: "Cultures, identification and antibiograms guiding targeted therapy instead of empirical prescribing.",
+        body: "Cultures, identification and antibiograms that guide targeted therapy instead of empirical prescribing.",
+      },
+      {
+        icon: "droplets",
+        title: "Immunohaematology",
+        body: "ABO-Rhesus grouping, phenotyping, irregular antibody screening and the Coombs test.",
+      },
+      {
+        icon: "flask",
+        title: "Clinical chemistry",
+        body: "Renal, hepatic, lipid and glucose panels, electrolytes and inflammatory markers, reported the same day.",
+      },
+      {
+        icon: "atom",
+        title: "Hormone assays",
+        body: "Thyroid and gonadal panels, βhCG, prolactin and cortisol, run on an immunoassay analyzer.",
       },
       {
         icon: "shield",
-        title: "Serology & immunology",
-        body: "Autoimmune markers, allergy panels and immunoassays validated against external quality schemes.",
-      },
-      {
-        icon: "building",
-        title: "Occupational health",
-        body: "Pre-employment screening and periodic company check-ups with consolidated employer reporting.",
+        title: "Immunology",
+        body: "Infectious serology, autoimmune markers and allergy panels validated against external quality schemes.",
       },
     ],
   },
@@ -184,6 +199,7 @@ const en = {
     title: "Accuracy is a process, not a promise",
     subtitle:
       "Three controls sit between your sample and your report, and each one is documented.",
+    imageAlt: "A biologist at the microscope reviewing a slide in the laboratory",
     items: [
       {
         icon: "check",
@@ -203,7 +219,7 @@ const en = {
       {
         icon: "award",
         title: "Externally controlled",
-        body: "We take part in international proficiency testing schemes — our accuracy is graded by third parties, not by us.",
+        body: "We take part in international proficiency testing schemes, so our accuracy is graded by third parties, not by us.",
       },
     ],
   },
@@ -214,7 +230,7 @@ const en = {
     steps: [
       {
         title: "Book or walk in",
-        body: "Reserve a slot online or come by — routine panels need no appointment.",
+        body: "Reserve a slot online or simply come by: routine panels need no appointment.",
       },
       {
         title: "Collection",
@@ -244,7 +260,7 @@ const en = {
     eyebrow: "Google reviews",
     title: "What our patients say",
     subtitle:
-      "Reviews left on our Google listing, published as written — including the ones that flag our waiting times.",
+      "Reviews left on our Google listing, published as written, including the ones that flag our waiting times.",
     summary: {
       label: "Average rating",
       score: "4.8",
@@ -256,7 +272,7 @@ const en = {
       // Swap for the listing's own link: https://g.page/r/<place-id>
       cta: {
         label: "Read every review on Google",
-        href: "https://www.google.com/maps/search/?api=1&query=Bioclin+Douala",
+        href: "https://www.google.com/maps/search/?api=1&query=Bioclin+laboratoire+Yaound%C3%A9",
       },
     },
     starsLabel: "Rated {rating} out of 5",
@@ -303,7 +319,7 @@ const en = {
         meta: "11 reviews",
         date: "4 months ago",
         rating: 4,
-        body: "Prices posted clearly and a quote handed over before sampling. The PCR came back in 24 hours as promised. One star off for the parking, which is tight late morning.",
+        body: "Prices posted clearly and a quote handed over before sampling. The malaria smear came back in under two hours as promised. One star off for the parking, which is tight late morning.",
       },
     ],
   },
@@ -313,7 +329,7 @@ const en = {
     title: "Need a test this week?",
     body: "Book online in under two minutes, or call the lab and we will walk you through the preparation for your panel.",
     primary: { label: "Book a test", href: "#book" },
-    secondary: { label: "Call the lab", href: "tel:+237690000000" },
+    secondary: { label: "Call the lab", href: "tel:+237697673062" },
   },
 
   hours: {
@@ -336,7 +352,7 @@ const en = {
           { label: "Services", href: "#services" },
           { label: "Our standard", href: "#why" },
           { label: "How it works", href: "#process" },
-          { label: "Test catalogue", href: "#services" },
+          { label: "Our eight disciplines", href: "#services" },
         ],
       },
       {

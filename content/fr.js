@@ -10,17 +10,19 @@
 
 const fr = {
   meta: {
-    title: "Bioclin — Laboratoire d'analyses médicales à Douala",
+    title: "Bioclin : laboratoire d'analyses médicales à Yaoundé",
     description:
-      "Laboratoire d'analyses médicales accrédité ISO 15189 à Douala : biochimie, hématologie, biologie moléculaire et microbiologie. Résultats validés par un biologiste en 24 h.",
+      "Laboratoire d'analyses médicales à Yaoundé : hématologie, hémostase, parasitologie, microbiologie, immunohématologie, biochimie, hormonologie et immunologie. Résultats validés par un biologiste en 24 h.",
   },
 
   brand: {
     name: "Bioclin",
     tagline: "Laboratoire d'analyses médicales",
-    phone: "+237 6 90 00 00 00",
-    email: "contact@bioclin.health",
-    address: "1240 Rue des Sciences, Bonanjo, Douala",
+    phone: "+237 6 97 67 30 62",
+    email: "bioclinlaboratoire@gmail.com",
+    address:
+      "Petit marché Fougerolles, après l'entrée Ministre, face station AXX, Yaoundé, Cameroun",
+    facebook: "https://web.facebook.com/profile.php?id=100076354599578",
   },
 
   ui: {
@@ -31,6 +33,8 @@ const fr = {
     languageLabel: "Choisir la langue",
     callUs: "Appeler le laboratoire",
     partners: "Partenaires",
+    followUs: "Suivez-nous",
+    facebook: "Bioclin sur Facebook",
   },
 
   nav: [
@@ -48,7 +52,7 @@ const fr = {
     title: "Un diagnostic précis,",
     titleAccent: "une décision éclairée.",
     subtitle:
-      "Bioclin associe biochimie automatisée, hématologie et biologie moléculaire à la relecture d'un biologiste médical — pour que votre médecin reçoive une réponse, pas seulement un chiffre.",
+      "Bioclin associe hématologie, biochimie et microbiologie à la relecture d'un biologiste médical. Votre médecin reçoit une réponse, pas seulement un chiffre.",
     primaryCta: { label: "Prendre rendez-vous", href: "#book" },
     secondaryCta: { label: "Consulter mes résultats", href: "#portal" },
     reassurance:
@@ -83,11 +87,12 @@ const fr = {
   },
 
   trustBar: {
+    // Noms d'exemple : à remplacer par les partenaires réels (ou à retirer).
     label: "La confiance des cliniciens et des employeurs de la région",
     items: [
-      "Clinique du Littoral",
+      "Clinique du Mfoundi",
       "Groupe Santé Plus",
-      "Hôpital Général",
+      "Polyclinique Nlongkak",
       "OccuHealth Cameroun",
       "Réseau Médic",
     ],
@@ -103,7 +108,7 @@ const fr = {
         icon: "user",
         // `image` désigne une clé de `content/images.js`, pas une URL.
         image: "patient",
-        imageAlt: "Un biologiste explique un résultat d'analyse à une patiente",
+        imageAlt: "Prélèvement sanguin réalisé au laboratoire sur un patient assis",
         title: "Patient",
         body: "Prenez rendez-vous en ligne, préparez-vous correctement et récupérez un compte rendu signé dans un espace sécurisé.",
         points: [
@@ -116,7 +121,7 @@ const fr = {
       {
         icon: "stethoscope",
         image: "physician",
-        imageAlt: "Médecin en blouse blanche consultant des résultats sur son téléphone",
+        imageAlt: "Médecin ajustant son stéthoscope avant une consultation",
         title: "Médecin prescripteur",
         body: "Recevez les résultats de vos patients dès validation, avec l'antériorité et la possibilité d'appeler le biologiste de garde.",
         points: [
@@ -129,7 +134,7 @@ const fr = {
       {
         icon: "building",
         image: "company",
-        imageAlt: "Équipe réunie autour d'une table de travail dans une entreprise",
+        imageAlt: "Campagne de dépistage : un salarié pris en charge par l'équipe soignante",
         title: "Entreprise",
         body: "Visites d'embauche, bilans périodiques et campagnes de dépistage, avec un reporting consolidé et anonymisé.",
         points: [
@@ -144,39 +149,49 @@ const fr = {
 
   services: {
     eyebrow: "Nos prestations",
-    title: "Un plateau technique complet sous une seule accréditation",
+    title: "Huit disciplines, un seul plateau technique",
     subtitle:
-      "De la numération de routine à la PCR ciblée, chaque échantillon suit la même chaîne de traçabilité validée.",
+      "De la numération de routine à l'antibiogramme, chaque échantillon suit la même chaîne de traçabilité et la même relecture par un biologiste.",
     items: [
       {
         icon: "droplet",
         title: "Hématologie",
-        body: "Numération formule sanguine, bilans d'hémostase et groupages sur automates, avec relecture morphologique.",
+        body: "Numération formule sanguine, vitesse de sédimentation et réticulocytes sur automate, avec relecture morphologique du frottis.",
       },
       {
-        icon: "flask",
-        title: "Biochimie clinique",
-        body: "Bilans lipidique, rénal, hépatique et métabolique, dosages hormonaux réalisés chaque jour et rendus le jour même.",
+        icon: "heartPulse",
+        title: "Hémostase",
+        body: "TP, INR, TCA et fibrinogène pour le suivi des traitements anticoagulants et le bilan préopératoire.",
       },
       {
-        icon: "dna",
-        title: "Biologie moléculaire",
-        body: "PCR en temps réel pour les maladies infectieuses, suivi de charge virale et génotypage en salle dédiée.",
+        icon: "bug",
+        title: "Parasitologie",
+        body: "Goutte épaisse et TDR du paludisme, examen parasitologique des selles et des urines, recherche de microfilaires.",
       },
       {
         icon: "microscope",
         title: "Microbiologie",
-        body: "Cultures, identifications et antibiogrammes pour orienter une thérapie ciblée plutôt qu'une prescription empirique.",
+        body: "Cultures, identifications et antibiogrammes qui orientent une thérapie ciblée plutôt qu'une prescription empirique.",
+      },
+      {
+        icon: "droplets",
+        title: "Immunohématologie",
+        body: "Groupage ABO-Rhésus, phénotypage, recherche d'anticorps irréguliers et test de Coombs.",
+      },
+      {
+        icon: "flask",
+        title: "Biochimie",
+        body: "Bilans rénal, hépatique, lipidique et glycémique, ionogramme et marqueurs de l'inflammation, rendus le jour même.",
+      },
+      {
+        icon: "atom",
+        title: "Hormonologie",
+        body: "Bilans thyroïdien et gonadique, βhCG, prolactine et cortisol, dosés sur automate d'immunoanalyse.",
       },
       {
         icon: "shield",
-        title: "Sérologie & immunologie",
-        body: "Marqueurs auto-immuns, bilans allergologiques et dosages immunologiques validés par contrôles externes.",
-      },
-      {
-        icon: "building",
-        title: "Santé au travail",
-        body: "Visites d'embauche et bilans périodiques d'entreprise, avec un reporting employeur consolidé.",
+        title: "Immunologie",
+        body: "Sérologies infectieuses, marqueurs auto-immuns et bilans allergologiques validés par contrôles externes.",
       },
     ],
   },
@@ -186,6 +201,7 @@ const fr = {
     title: "La justesse est un processus, pas une promesse",
     subtitle:
       "Trois contrôles séparent votre échantillon de votre compte rendu, et chacun est documenté.",
+    imageAlt: "Biologiste au microscope relisant une lame au laboratoire",
     items: [
       {
         icon: "check",
@@ -246,7 +262,7 @@ const fr = {
     eyebrow: "Avis Google",
     title: "Ce que les patients disent de nous",
     subtitle:
-      "Les avis déposés sur notre fiche Google, publiés tels quels — y compris ceux qui pointent nos délais d'attente.",
+      "Les avis déposés sur notre fiche Google, publiés tels quels, y compris ceux qui pointent nos délais d'attente.",
     summary: {
       label: "Note moyenne",
       score: "4,8",
@@ -258,7 +274,7 @@ const fr = {
       // À remplacer par le lien de la fiche : https://g.page/r/<place-id>
       cta: {
         label: "Lire tous les avis sur Google",
-        href: "https://www.google.com/maps/search/?api=1&query=Bioclin+Douala",
+        href: "https://www.google.com/maps/search/?api=1&query=Bioclin+laboratoire+Yaound%C3%A9",
       },
     },
     starsLabel: "Noté {rating} sur 5",
@@ -305,7 +321,7 @@ const fr = {
         meta: "11 avis",
         date: "Il y a 4 mois",
         rating: 4,
-        body: "Tarifs affichés clairement et devis remis avant le prélèvement. La PCR est revenue en 24 h comme annoncé. Je retire une étoile pour le stationnement, difficile en fin de matinée.",
+        body: "Tarifs affichés clairement et devis remis avant le prélèvement. La goutte épaisse est revenue en moins de deux heures comme annoncé. Je retire une étoile pour le stationnement, difficile en fin de matinée.",
       },
     ],
   },
@@ -315,7 +331,7 @@ const fr = {
     title: "Besoin d'une analyse cette semaine ?",
     body: "Réservez en ligne en moins de deux minutes, ou appelez le laboratoire : nous vous expliquons la préparation à suivre pour votre bilan.",
     primary: { label: "Prendre rendez-vous", href: "#book" },
-    secondary: { label: "Appeler le laboratoire", href: "tel:+237690000000" },
+    secondary: { label: "Appeler le laboratoire", href: "tel:+237697673062" },
   },
 
   hours: {
@@ -338,7 +354,7 @@ const fr = {
           { label: "Prestations", href: "#services" },
           { label: "Notre exigence", href: "#why" },
           { label: "Déroulé d'un examen", href: "#process" },
-          { label: "Catalogue des analyses", href: "#services" },
+          { label: "Nos huit disciplines", href: "#services" },
         ],
       },
       {
