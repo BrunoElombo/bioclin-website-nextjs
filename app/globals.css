@@ -1,0 +1,240 @@
+@import "tailwindcss";
+
+/* ===========================================================================
+   BIOCLIN — DESIGN SYSTEM
+   ---------------------------------------------------------------------------
+   PALETTE — three brand colours, allocated by the 60 / 30 / 10 rule:
+
+     60%  BRAND  #1A5E80  petrol blue   the dominant colour. Page canvas tints,
+                                        body & heading ink, primary buttons,
+                                        links, icons, most borders.
+     30%  DEEP   #56295C  plum          the supporting colour. Dark bands
+                                        (hero panel, CTA, footer), alternating
+                                        section grounds, secondary chips.
+     10%  ACCENT #DA5274  rose          the highlight. One CTA per screen,
+                                        active states, numerals, marks, rules.
+
+   Each hue is expanded into a tonal ramp on its own H/S so tints stay in the
+   family. Contrast is verified against WCAG 2.1 AA:
+     brand-600 on white   7.10:1      deep-600 on white  11.25:1
+     ink on canvas       13.80:1      ink-muted on canvas 5.15:1
+   #DA5274 on white is 3.86:1 — fine for large text, marks and 3:1 UI borders,
+   short of 4.5:1 for body copy. So solid rose buttons with white labels use
+   accent-600 (#D53960, 4.58:1), a shade the eye reads as the same rose.
+
+   GEOMETRY — every size step is a power of φ (1.618):
+     type    ratio √φ = 1.272 per step, φ at the display jumps
+     space   0.618 · 1 · 1.618 · 2.618 · 4.236 · 6.854 · 11.09 rem
+     radius  0.618 · 1 · 1.618 · 2.618 rem
+     layout  golden splits — 1.618fr / 1fr, 61.8% / 38.2%
+   =========================================================================== */
+
+@theme {
+  /* --- 60% · brand — petrol blue -------------------------------- #1A5E80 */
+  --color-brand-50: #f5f8fa;
+  --color-brand-100: #eaf2f6;
+  --color-brand-200: #cfe3ed;
+  --color-brand-300: #a1cde2;
+  --color-brand-400: #5baed7;
+  --color-brand-500: #2689ba;
+  --color-brand-600: #1a5e80;
+  --color-brand-700: #144b66;
+  --color-brand-800: #103b50;
+  --color-brand-900: #0d2b3a;
+  --color-brand-950: #091b25;
+
+  /* --- 30% · deep — plum ---------------------------------------- #56295C */
+  --color-deep-50: #f9f6f9;
+  --color-deep-100: #f2ecf3;
+  --color-deep-200: #e5d5e7;
+  --color-deep-300: #d0afd4;
+  --color-deep-400: #b475bd;
+  --color-deep-500: #91469b;
+  --color-deep-600: #56295c;
+  --color-deep-700: #4f2555;
+  --color-deep-800: #3f1e43;
+  --color-deep-900: #2e1731;
+  --color-deep-950: #1d0f1f;
+
+  /* --- 10% · accent — rose -------------------------------------- #DA5274 */
+  --color-accent-50: #faf5f6;
+  --color-accent-100: #f6eaed;
+  --color-accent-200: #edcfd6;
+  --color-accent-300: #e2a2b2;
+  --color-accent-400: #da5274; /* the brand rose, exactly */
+  --color-accent-500: #d53960; /* alias of -600, kept for symmetry */
+  --color-accent-600: #d53960; /* AA-safe under white text */
+  --color-accent-700: #b9274c;
+  --color-accent-800: #96203e;
+  --color-accent-900: #661529;
+  --color-accent-950: #3a0e19;
+
+  /* --- semantic roles ----------------------------------------------- */
+  --color-canvas: #f4f8fa; /* 60% — the ground the site sits on */
+  --color-surface: #ffffff;
+  --color-surface-alt: #f9f6f9; /* 30% — alternating section ground */
+  --color-ink: #0d2b3a;
+  --color-ink-muted: #506d7c;
+  --color-line: #d7e3ea;
+  --color-line-strong: #c3d6df;
+  --color-on-dark: #ffffff;
+  --color-on-dark-muted: #cfe3ed;
+
+  /* --- type — φ scale, ratio 1.272 ------------------------------------- */
+  --text-*: initial;
+
+  --text-caption: 0.786rem; /* φ⁻¹·⁵ */
+  --text-caption--line-height: 1.45;
+  --text-caption--letter-spacing: 0.06em;
+
+  --text-small: 0.886rem;
+  --text-small--line-height: 1.55;
+
+  --text-body: 1rem;
+  --text-body--line-height: 1.618; /* φ as leading — the classic use */
+
+  --text-lead: 1.128rem;
+  --text-lead--line-height: 1.6;
+
+  --text-title: 1.272rem; /* √φ */
+  --text-title--line-height: 1.4;
+
+  --text-heading: 1.618rem; /* φ */
+  --text-heading--line-height: 1.3;
+
+  --text-section: 2.058rem; /* φ^1.5 */
+  --text-section--line-height: 1.2;
+
+  --text-hero: 2.618rem; /* φ² */
+  --text-hero--line-height: 1.12;
+  --text-hero--letter-spacing: -0.02em;
+
+  --text-display: 3.33rem;
+  --text-display--line-height: 1.06;
+  --text-display--letter-spacing: -0.025em;
+
+  --text-mega: 4.236rem; /* φ³ */
+  --text-mega--line-height: 1;
+  --text-mega--letter-spacing: -0.03em;
+
+  /* --- space — φ powers ------------------------------------------------ */
+  --spacing-phi-0: 0.382rem;
+  --spacing-phi-1: 0.618rem;
+  --spacing-phi-2: 1rem;
+  --spacing-phi-3: 1.618rem;
+  --spacing-phi-4: 2.618rem;
+  --spacing-phi-5: 4.236rem;
+  --spacing-phi-6: 6.854rem;
+  --spacing-phi-7: 11.09rem;
+
+  /* --- radius — φ powers ----------------------------------------------- */
+  --radius-phi-1: 0.618rem;
+  --radius-phi-2: 1rem;
+  --radius-phi-3: 1.618rem;
+  --radius-phi-4: 2.618rem;
+
+  --font-sans: var(--font-figtree), ui-sans-serif, system-ui, sans-serif;
+  --font-body: var(--font-noto-sans), ui-sans-serif, system-ui, sans-serif;
+}
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+  }
+
+  body {
+    background-color: var(--color-surface);
+    color: var(--color-ink);
+    font-family: var(--font-body);
+    font-size: var(--text-body);
+    line-height: 1.618;
+    -webkit-font-smoothing: antialiased;
+    text-rendering: optimizeLegibility;
+  }
+
+  h1,
+  h2,
+  h3,
+  h4 {
+    font-family: var(--font-sans);
+    color: var(--color-ink);
+  }
+
+  /* Visible focus ring everywhere — WCAG 2.4.7. Rose reads against every
+     ground in the system, so the accent doubles as the focus colour. */
+  :focus-visible {
+    outline: 3px solid var(--color-accent-400);
+    outline-offset: 2px;
+    border-radius: 4px;
+  }
+
+  ::selection {
+    background: var(--color-accent-200);
+    color: var(--color-deep-900);
+  }
+
+  /* Quotation marks come from the document language, not from the markup, so a
+     <q> in a review card sets itself correctly in both locales. The UA
+     stylesheet gives French bare guillemets; French typography wants a narrow
+     no-break space inside them (U+202F), which is what this adds. */
+  :lang(fr) {
+    quotes: "«\202F" "\202F»" "‹\202F" "\202F›";
+  }
+}
+
+@layer components {
+  /* Page container. Max width and gutters are both φ steps. */
+  .shell {
+    width: 100%;
+    max-width: 72rem;
+    margin-inline: auto;
+    padding-inline: var(--spacing-phi-3); /* 1.618rem */
+  }
+
+  @media (min-width: 640px) {
+    .shell {
+      padding-inline: var(--spacing-phi-4); /* 2.618rem */
+    }
+  }
+
+  /* Vertical rhythm for a full-width band: φ⁵ / φ⁶. */
+  .band {
+    padding-block: var(--spacing-phi-5);
+  }
+
+  @media (min-width: 640px) {
+    .band {
+      padding-block: var(--spacing-phi-6);
+    }
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}
+
+/* Entrance — one direction, one distance, disabled above for reduced motion. */
+@keyframes rise {
+  from {
+    opacity: 0;
+    transform: translateY(0.618rem);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+.animate-rise {
+  animation: rise 500ms cubic-bezier(0.16, 1, 0.3, 1) both;
+}
